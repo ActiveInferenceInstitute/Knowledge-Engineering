@@ -14,7 +14,7 @@ place. Generated pages are marked as such and are refreshed by a script.
 ## Documentation hub
 
 - [docs/README.md](README.md) — hub: guides, gate, and the recorded gate failure mode.
-- [docs/index.md](index.md) — the same map rendered as guide and reference tables.
+- [docs/archive/index.md](archive/index.md) — the same map rendered as guide and reference tables.
 - [docs/RUN_GUIDE.md](RUN_GUIDE.md) — gate entry point, arms, CI jobs, GNN pin.
 - [docs/gate-timings.md](gate-timings.md) — **generated** per-arm wall times.
 - [docs/workflows/publishing.md](workflows/publishing.md) — member migration, canonical contract pointer, and artifact digests.
@@ -22,9 +22,9 @@ place. Generated pages are marked as such and are refreshed by a script.
 
 ## Guides
 
-- [docs/quickstart.md](quickstart.md) — browse the archive, run the PubMed notebook, run the PDF extractor.
-- [docs/provenance.md](provenance.md) — per-dataset inventory: formats, dates, sizes, caveats.
-- [docs/architecture.md](architecture.md) — how the literature-analysis components relate.
+- [docs/operations/quickstart.md](operations/quickstart.md) — browse the archive, run the PubMed notebook, run the PDF extractor.
+- [docs/archive/provenance.md](archive/provenance.md) — per-dataset inventory: formats, dates, sizes, caveats.
+- [docs/archive/architecture.md](archive/architecture.md) — how the literature-analysis components relate.
 
 ## Area guides
 
@@ -51,3 +51,25 @@ place. Generated pages are marked as such and are refreshed by a script.
 
 - [TO-DO.md](../TO-DO.md) — scoped findings and their completion state.
 - [REVIEW_LOG_2026-08-02.md](../REVIEW_LOG_2026-08-02.md) — dated review and verification record.
+
+## Manuscript
+
+- [Source and render instructions](manuscript/README.md)
+
+## Documentation areas
+
+- [Research archive and data provenance](archive/README.md)
+- [Reusing and validating the archive](operations/README.md)
+
+## Section sources and maintenance guides
+
+- [Research archive and data provenance guidance](archive/AGENTS.md)
+- [Abstract](manuscript/00_abstract.md)
+- [Introduction](manuscript/01_introduction.md)
+- [Methods](manuscript/02_methods.md)
+- [Results and limitations](manuscript/03_results_and_limitations.md)
+- [Discussion](manuscript/04_discussion.md)
+- [References](manuscript/99_references.md)
+- [Manuscript guidance](manuscript/AGENTS.md)
+- [LaTeX preamble](manuscript/preamble.md)
+- [Reusing and validating the archive guidance](operations/AGENTS.md)

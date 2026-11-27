@@ -1,0 +1,34 @@
+{
+  "paper": {
+    "title": "Provenance and Reuse of a Historical Active Inference Literature Archive",
+    "subtitle": "A dataset and method note for Knowledge-Engineering"
+  },
+  "authors": [
+    {
+      "name": "Active Inference Institute"
+    }
+  ],
+  "publication": {
+    "repository_url": "https://github.com/ActiveInferenceInstitute/Knowledge-Engineering",
+    "release_status": "unreleased"
+  },
+  "metadata": {
+    "language": "en",
+    "license": "CC-BY-4.0"
+  },
+  "keywords": [
+    "literature retrieval",
+    "provenance",
+    "active inference"
+  ],
+  "manuscript_dir": "docs/manuscript",
+  "render": {
+    "formats": {
+      "pdf": true,
+      "html": false,
+      "slides": false,
+      "docx": false,
+      "epub": false
+    }
+  }
+}
