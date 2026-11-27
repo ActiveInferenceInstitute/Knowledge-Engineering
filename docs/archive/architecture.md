@@ -28,7 +28,7 @@ Knowledge-Engineering/
 
 The preserved notebook fetches abstracts, authors, and titles from live Entrez query identifiers. It separately reads frozen `ids.csv` for author dictionaries and frozen `PMIDS2.csv` for DOI joins; the displayed `ids` DataFrame does not write either input. Left joins assemble metadata before a relative write to `FEP_ActInf.csv`.
 
-This mixes live responses and frozen cohorts and can overwrite the archived export. It is a historical flow description, not proof of reproducibility; see the [PubMed warnings](../Literature_Analysis/Pubmed_to_Coda/README.md).
+This mixes live responses and frozen cohorts and can overwrite the archived export. It is a historical flow description, not proof of reproducibility; see the [PubMed warnings](../../Literature_Analysis/Pubmed_to_Coda/README.md).
 
 ### PDF corpus → keyword counts
 

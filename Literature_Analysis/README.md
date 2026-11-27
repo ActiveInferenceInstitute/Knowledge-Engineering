@@ -38,7 +38,7 @@ python manager.py
 jupyter notebook Literature_Analysis/Pubmed_to_Coda/Pubmed_Query.ipynb
 ```
 
-The notebook command opens historical source for inspection, not execution of every cell. Its export can overwrite the committed CSV; dependencies and an NCBI email do not settle extraction/cohort limitations. Follow the [area warnings](Pubmed_to_Coda/README.md), [quickstart](../docs/quickstart.md), and [provenance guide](../docs/provenance.md).
+The notebook command opens historical source for inspection, not execution of every cell. Its export can overwrite the committed CSV; dependencies and an NCBI email do not settle extraction/cohort limitations. Follow the [area warnings](Pubmed_to_Coda/README.md), [quickstart](../docs/operations/quickstart.md), and [provenance guide](../docs/archive/provenance.md).
 
 ## Preservation boundary
 
