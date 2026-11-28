@@ -26,4 +26,4 @@ Arms, job commands, and measured wall times are documented in
 [`../docs/gate-timings.md`](../docs/gate-timings.md).
 
 Repository change rules and conventions are in [`../AGENTS.md`](../AGENTS.md);
-the documentation hub is [`../docs/index.md`](../docs/index.md).
+the documentation hub is [`../docs/archive/index.md`](../docs/archive/index.md).

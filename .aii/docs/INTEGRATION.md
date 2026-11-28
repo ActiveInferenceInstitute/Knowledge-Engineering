@@ -37,10 +37,10 @@
 | Path | Kind | Description |
 | --- | --- | --- |
 | `README.md` | `doc` | Repository overview and documentation index. |
-| `docs/index.md` | `doc` | Documentation hub (guides and reference map). |
-| `docs/quickstart.md` | `doc` | Quickstart guide for the notebook and PDF tooling. |
-| `docs/provenance.md` | `doc` | Dataset inventory and provenance notes. |
-| `docs/architecture.md` | `doc` | Pipelines, module flow, and cross-area references. |
+| `docs/archive/index.md` | `doc` | Documentation hub (guides and reference map). |
+| `docs/operations/quickstart.md` | `doc` | Quickstart guide for the notebook and PDF tooling. |
+| `docs/archive/provenance.md` | `doc` | Dataset inventory and provenance notes. |
+| `docs/archive/architecture.md` | `doc` | Pipelines, module flow, and cross-area references. |
 | `CONTRIBUTING.md` | `doc` | Public contribution and provenance guidance. |
 | `CITATION.cff` | `metadata` | Machine-readable citation metadata. |
 | `AGENTS.md` | `doc` | Repository conventions for automated contributors. |
