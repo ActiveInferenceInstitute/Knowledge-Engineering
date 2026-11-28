@@ -55,7 +55,7 @@ List arms with `python .github/scripts/gate.py --list`. Plain `gnn` verifies an 
 
 ## Documentation
 
-The [documentation hub](docs/) provides a [quickstart](docs/quickstart.md), a [data provenance inventory](docs/provenance.md), and an [architecture overview](docs/architecture.md) alongside the area READMEs above.
+The [documentation hub](docs/) provides a [quickstart](docs/operations/quickstart.md), a [data provenance inventory](docs/archive/provenance.md), and an [architecture overview](docs/archive/architecture.md) alongside the area READMEs above.
 
 ## Reproducibility and data provenance
 
@@ -109,3 +109,7 @@ InstituteOS metadata (`aii-sidecar/v1`): category, maturity, ecosystem relations
 key artifacts, provenance, and portable tasks. It is read by
 [InstituteOS](https://github.com/ActiveInferenceInstitute/InstituteOS) tooling and
 does not affect the project's build or runtime.
+
+## Methods manuscript
+
+[Provenance and Reuse of a Historical Active Inference Literature Archive](docs/manuscript/README.md) includes the paper source and reproducible PDF build.
