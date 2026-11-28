@@ -78,9 +78,9 @@ arm gains a locked dependency set.
 | Pin file | `.github/gnn-pin.json` |
 | Schema | `gnn-importer-pin/v1` |
 | Repository | `ActiveInferenceInstitute/Generalized_Notation_Notation` |
-| Tag | `v5.1.0` |
-| Revision | `75c834bd8519dc7b5adc4d24f16bf393cfd1ecdf` |
-| Recorded | `2026-11-16` |
+| Tag | `v5.2.0` |
+| Revision | `4a7cccce6d4d7cb483f00323ec5cdd79300f3464` |
+| Recorded | `2026-11-28` |
 
 The conformance arm checks independently frozen reviewed bootstrap and complete manifest bytes before importing the unchanged pinned parser. Default installed mode requires matching PEP610 Git origin and complete package content. Explicit source mode uses the same authority with a deliberately selected `src/gnn` root, without claiming installed/VCS provenance. No failed-installed-to-source fallback exists.
 
@@ -88,7 +88,7 @@ Parser/version/syntax/type-check calls and delayed imports remain guarded throug
 
 ### Running the GNN arm locally
 
-Use an already provisioned Python `>=3.11,<3.15` runtime (CI uses 3.12), and a fresh process per verdict:
+Use an already provisioned Python `>=3.12,<3.15` runtime (CI uses 3.12), and a fresh process per verdict:
 
 ```bash
 python .github/scripts/gate.py gnn
