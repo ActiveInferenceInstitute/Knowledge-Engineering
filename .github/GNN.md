@@ -7,13 +7,10 @@ display name **`gnn conformance (pinned)`**.
 See [`docs/RUN_GUIDE.md`](../docs/RUN_GUIDE.md) for every arm.
 
 The conformance arm reads `.github/gnn-pin.json` (`gnn-importer-pin/v1`), which
-pins `ActiveInferenceInstitute/Generalized_Notation_Notation` at tag `v5.1.0`,
-revision `75c834bd8519dc7b5adc4d24f16bf393cfd1ecdf` (recorded `2026-11-16`).
+pins `ActiveInferenceInstitute/Generalized_Notation_Notation` at tag `v5.2.0`,
+revision `4a7cccce6d4d7cb483f00323ec5cdd79300f3464` (recorded `2026-11-28`).
 
-The checked bootstrap is the producer's [strict-origin artifact](https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/5fb702ddd4b589b74baac86c86899bfaf4b9fffa/interop/gnn_bootstrap.py)
-(SHA-256 `e04e9114c860a622f26ee8d323ac44b77c6484f5a29bdc7654fb298a9b58c3b2`).
-That independently qualified resource revision is not the parser pin; the v5.1.0
-manifest and parser revision above remain unchanged. Installed origins require
+The producer's [bootstrap](https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/3af3c273f36c568a687d4bd5cd146ae1cbe71ea8/gnn_bootstrap.py) and [v5.2.0 source manifest](https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/3af3c273f36c568a687d4bd5cd146ae1cbe71ea8/v5.2.0-source-manifest.json) are vendored byte-for-byte. The runtime checks their exact hashes before reading the parser source. Installed origins require
 an exact parsed GitHub authority and complete repository path, without query,
 fragment, credentials, or explicit port. Bare `org/repo` remains pin syntax
 only, not installed-origin evidence. Controlled rejection fixtures are not
@@ -23,7 +20,7 @@ What it validates, in order:
 
 1. The pin's schema, repository identity, tag shape, 40-hex revision, and
    recorded date.
-2. Independently frozen reviewed bootstrap and complete v5.1.0 manifest bytes, checked before any `gnn` import. Default installed mode additionally requires matching PEP610 Git origin and full package content, not just a version string.
+2. Independently frozen reviewed bootstrap and complete v5.2.0 manifest bytes, checked before any `gnn` import. Default installed mode additionally requires matching PEP610 Git origin and full package content, not just a version string.
 3. Version, parser, syntax, and type-check imports/calls run within the canonical source-qualification guard, including final origin/content rechecks. A verified receipt can escape only after that guard exits successfully.
 4. Sorted tracked `*.gnn.md` paths from Git inventory. Untracked/ignored sketches are excluded; inventory errors refuse. Only an empty tracked selection downloads the pinned `input/gnn_files/basics/static_perception.md` exemplar and reports `"source": "pinned-exemplar"`.
 
@@ -37,7 +34,7 @@ truthiness test would report an invalid model set as `"result": "verified"`;
 instead any other value exits non-zero and the refusal names the value the
 checker returned. Controlled fixtures also reject integer `1`, corrupted authority/content, cached or foreign modules, missing installed origin, and source drift across verdict execution. They do not establish installed-runtime provenance.
 
-The pinned release supports Python `>=3.11,<3.15`; CI uses 3.12. Explicit installation and exemplar acquisition need separate authority. Source mode alone does not prepare the exemplar; without the explicit prepared selector below, an empty tracked set still needs the pinned HTTPS download. See the [run guide](../docs/RUN_GUIDE.md#running-the-gnn-arm-locally).
+The pinned release supports Python `>=3.12,<3.15`; CI uses 3.12. Explicit installation and exemplar acquisition need separate authority. Source mode alone does not prepare the exemplar; without the explicit prepared selector below, an empty tracked set still needs the pinned HTTPS download. See the [run guide](../docs/RUN_GUIDE.md#running-the-gnn-arm-locally).
 
 For separately authorized offline qualification, prepare the authentic complete
 pinned Git project, its locked declared dependencies, and an installer-generated
