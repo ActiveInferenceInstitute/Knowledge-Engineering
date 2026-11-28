@@ -1,9 +1,10 @@
 # GNN conformance
 
 The gate command is `.github/scripts/gate.py gnn` (add `--install` to fetch the
-pinned parser first). It is the same command the CI job
-`gnn-conformance` — displayed as **`gnn conformance (pinned)`** — runs;
-see [`docs/RUN_GUIDE.md`](../docs/RUN_GUIDE.md) for every arm.
+pinned parser first). The `gnn-conformance` job in
+[`.github/workflows/ci.yml`](workflows/ci.yml) runs the same command with the
+display name **`gnn conformance (pinned)`**.
+See [`docs/RUN_GUIDE.md`](../docs/RUN_GUIDE.md) for every arm.
 
 The conformance arm reads `.github/gnn-pin.json` (`gnn-importer-pin/v1`), which
 pins `ActiveInferenceInstitute/Generalized_Notation_Notation` at tag `v5.1.0`,
