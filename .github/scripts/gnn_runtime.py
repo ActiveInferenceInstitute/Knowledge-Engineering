@@ -16,12 +16,12 @@ from pathlib import Path
 
 ARTIFACTS = Path(__file__).resolve().parents[1] / "gnn"
 BOOTSTRAP_PATH = ARTIFACTS / "gnn_bootstrap.py"
-MANIFEST_PATH = ARTIFACTS / "v5.2.1-source-manifest.json"
+MANIFEST_PATH = ARTIFACTS / "v5.3.0-source-manifest.json"
 BOOTSTRAP_SHA256 = "e04e9114c860a622f26ee8d323ac44b77c6484f5a29bdc7654fb298a9b58c3b2"
-MANIFEST_SHA256 = "bbe4899b6c89b89bdb1f2be13c1200cca896c3dec3daaeff908709996f52ff9a"
+MANIFEST_SHA256 = "d988e5828d013dcb29b38abacca62e3a15228d4fcb259fda92d82db4b0e34f37"
 REPOSITORY = "ActiveInferenceInstitute/Generalized_Notation_Notation"
-TAG = "v5.2.1"
-REVISION = "c0becd6aa1bf55e5b865c2fb96ae121232f2c6ca"
+TAG = "v5.3.0"
+REVISION = "8db7dab691a9707854f7aa9622b3e2c269383332"
 PIN_PATH = Path(".github") / "gnn-pin.json"
 _BOOTSTRAP_NAME = "_knowledge_engineering_checked_gnn_bootstrap"
 _MISSING = object()
@@ -35,7 +35,7 @@ def checked_bootstrap() -> Iterator[tuple[types.ModuleType, bytes]]:
         raise ValueError("bootstrap-digest-mismatch: approved GNN bootstrap required")
     manifest_bytes = MANIFEST_PATH.read_bytes()
     if hashlib.sha256(manifest_bytes).hexdigest() != MANIFEST_SHA256:
-        raise ValueError("manifest-digest-mismatch: approved v5.2.1 manifest required")
+        raise ValueError("manifest-digest-mismatch: approved v5.3.0 manifest required")
 
     module = types.ModuleType(_BOOTSTRAP_NAME)
     module.__file__ = str(BOOTSTRAP_PATH)
