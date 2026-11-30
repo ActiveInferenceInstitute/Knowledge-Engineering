@@ -40,7 +40,7 @@ The proof is run 41719405985, job `docs and scripts`: the log line
 
 The workflow also runs the pinned GNN conformance baseline, job
 `gnn conformance (pinned)`, as
-`python .github/scripts/gate.py gnn --install`; installation is explicit, and default parser execution requires matching installed origin/full content. `--gnn-source-root /exact/checkout/src/gnn` deliberately selects narrower source qualification. With no tracked authored model, the complete arm fetches the pinned upstream exemplar. See [RUN_GUIDE.md](RUN_GUIDE.md) and the [GNN guide](../.github/GNN.md). The generated [timing page](gate-timings.md) retains historical measurements.
+`python .github/scripts/gate.py gnn --install`; installation is explicit, and default parser execution requires matching installed origin/full content. `--gnn-source-root /exact/checkout/src/gnn` deliberately selects narrower source qualification. With no tracked authored model, the arm validates the pinned upstream exemplar. See the [run guide](RUN_GUIDE.md#running-the-gnn-arm-locally) to prepare the exemplar for offline use and the [GNN guide](../.github/GNN.md) for qualification details. The generated [timing page](gate-timings.md) retains historical measurements.
 
 ## Research manuscript
 

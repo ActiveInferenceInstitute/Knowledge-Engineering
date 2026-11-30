@@ -215,7 +215,7 @@ def render_timings(
         "## Interpreter-specific arms",
         "",
         "`gnn` is measured separately because it requires independently "
-        "qualified parser source and runtime dependencies, and fetches the "
+        "qualified parser source and runtime dependencies, and validates the "
         "pinned exemplar when no repository sketch is tracked.",
     ]
     if gnn_seconds is None:
