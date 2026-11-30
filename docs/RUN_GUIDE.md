@@ -28,7 +28,8 @@ $ python .github/scripts/gate.py --list
 `links`, `python`, `notebooks`, `checkpoints`, and `archive` share one
 implementation in `.github/scripts/archive_checks.py`; running `archive` reads
 `git ls-files` once instead of four times. `gnn` lives in
-`.github/scripts/gnn_conformance.py`; installation and empty-model exemplar fetching need network access.
+`.github/scripts/gnn_conformance.py`. The pin can use an installed parser or an explicit qualified source tree.
+For an empty tracked model set, [prepare the pinned exemplar](#running-the-gnn-arm-locally) to run the check offline.
 
 The `links` check invokes the recorded Publishing checker with `--verify-copy` for the schema, checker, and member-owned GNN pin in the [member contract](workflows/publishing.md). `archive`, `fast`, and `full` include it. This proves local digest agreement, not authenticated producer freshness or corpus identity coverage.
 
@@ -41,7 +42,7 @@ records one local sample per offline arm on the host that ran
 python .github/scripts/gate.py timings --include-gnn
 ```
 
-`--include-gnn` adds a separate GNN measurement, requiring its actual selected parser/runtime and, for this empty-model archive, network access. Historical samples remain historical. New timings must come from the source-owned generator after inputs settle; a successful subset does not qualify a new full measurement.
+`--include-gnn` adds a separate GNN measurement. Use a qualified parser and the same exemplar setup as the [local GNN check](#running-the-gnn-arm-locally). Historical samples remain historical. New timings must come from the source-owned generator after inputs settle; a successful subset does not qualify a new full measurement.
 
 ## CI
 
@@ -84,7 +85,7 @@ arm gains a locked dependency set.
 
 The conformance arm checks independently frozen reviewed bootstrap and complete manifest bytes before importing the unchanged pinned parser. Default installed mode requires matching PEP610 Git origin and complete package content. Explicit source mode uses the same authority with a deliberately selected `src/gnn` root, without claiming installed/VCS provenance. No failed-installed-to-source fallback exists.
 
-Parser/version/syntax/type-check calls and delayed imports remain guarded through final content/origin rechecks. Only literal `True` from `validate_gnn_files` passes. Sorted tracked sketches are selected; inventory failures refuse. This archive has none, so the complete arm fetches the pinned upstream exemplar and labels its model source separately from parser qualification.
+Parser/version/syntax/type-check calls and delayed imports remain guarded through final content/origin rechecks. Only literal `True` from `validate_gnn_files` passes. Sorted tracked sketches are selected; inventory failures refuse. This archive has none, so the arm validates the pinned upstream exemplar and labels its model source separately from parser qualification.
 
 ### Running the GNN arm locally
 
@@ -97,7 +98,16 @@ python .github/scripts/gate.py full --gnn-source-root /exact/checkout/src/gnn
 python .github/scripts/gate.py timings --include-gnn --gnn-source-root /exact/checkout/src/gnn
 ```
 
-`--gnn-source-root` is incompatible with `--install` and unrelated arms; relative paths are resolved before timing children change CWD. `--install` is an explicitly authorized separate installation, not automatic runtime selection. Installation and the empty-selection exemplar need network authority.
+`--gnn-source-root` is incompatible with `--install` and unrelated arms; relative paths are resolved before timing children change CWD. `--install` is an explicitly authorized separate installation, not automatic runtime selection. An empty tracked selection uses the pinned HTTPS download by default. For an offline run, set
+`GNN_PREPARED_EXEMPLAR` to the local exemplar described in the [conformance pointer](../.github/GNN.md).
+The gate checks its bytes against the pinned SHA-256. With a prepared parser and exemplar, run:
+
+```bash
+GNN_PREPARED_EXEMPLAR=/absolute/path/to/static_perception.md \
+  python .github/scripts/gate.py gnn --gnn-source-root /exact/checkout/src/gnn
+```
+
+The same selector works with a prepared installed parser or with `timings --include-gnn`.
 
 ## Why no lint or type arm
 
