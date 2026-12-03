@@ -434,8 +434,8 @@ class GuardedCallerTests(unittest.TestCase):
     def test_complete_frozen_manifest_is_not_rebuilt_from_the_target(self) -> None:
         with mock.patch.multiple(
             gnn_runtime,
-            MANIFEST_PATH=gnn_runtime.ARTIFACTS / "v5.4.0-source-manifest.json",
-            MANIFEST_SHA256="aa843ab98c383d08788c7372bc5fc50131c32d2ba58964154ace656489eee193",
+            MANIFEST_PATH=gnn_runtime.ARTIFACTS / "v5.4.1-source-manifest.json",
+            MANIFEST_SHA256="6b6063e2e97df281ea19c7027921f1cead905ce18bd5ba6fc8ef32e3c8276a0f",
         ):
             code, stdout, stderr = self._run(self._source_arguments())
         self.assertNotEqual(code, 0)
