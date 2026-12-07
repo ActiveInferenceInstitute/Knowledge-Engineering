@@ -32,7 +32,7 @@ must pass before publishing:
 python .github/scripts/gate.py fast
 ```
 
-`fast` runs archive checks over tracked inputs plus dependency-free gate contracts and controlled scraper regressions. CI calls this command and separately `python .github/scripts/gate.py gnn --install`. Plain `gnn` requires qualified installed origin/content; `--gnn-source-root /exact/checkout/src/gnn` explicitly chooses narrower source proof, never fallback. Installation requires separate authority. See the [GNN guide](.github/GNN.md).
+`fast` runs archive checks over tracked inputs plus dependency-free gate contracts and controlled scraper regressions. CI calls this command and separately `python .github/scripts/gate.py gnn --install`; hosted GitHub Actions is currently unavailable for the organization, so run `python .github/scripts/gate.py full` locally on the exact commit as the evidence. Plain `gnn` requires qualified installed origin/content; `--gnn-source-root /exact/checkout/src/gnn` explicitly chooses narrower source proof, never fallback. Installation requires separate authority. See the [GNN guide](.github/GNN.md).
 Arms, job keys, the pin, and measured wall times are in
 [`docs/RUN_GUIDE.md`](docs/RUN_GUIDE.md). For Python edits, also run
 `python -m py_compile` on changed scripts. For notebook edits, verify JSON
