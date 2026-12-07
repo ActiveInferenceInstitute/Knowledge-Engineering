@@ -7,10 +7,10 @@ display name **`gnn conformance (pinned)`**.
 See [`docs/RUN_GUIDE.md`](../docs/RUN_GUIDE.md) for every arm.
 
 The conformance arm reads `.github/gnn-pin.json` (`gnn-importer-pin/v1`), which
-pins `ActiveInferenceInstitute/Generalized_Notation_Notation` at tag `v5.4.1`,
-revision `1b21e17a2f0b70857d8dfbdd65ee5fe7f015ae91` (recorded `2026-12-03`).
+pins `ActiveInferenceInstitute/Generalized_Notation_Notation` at tag `v6.0.0`,
+revision `574a43ed25670d52e1e6c0a8418ab25cb2f47041` (recorded `2026-12-06`).
 
-The producer's [bootstrap](https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/2d8e29898f45cfbea367eb347f7f4a059b439b19/gnn_bootstrap.py) and [v5.4.1 source manifest](https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/2d8e29898f45cfbea367eb347f7f4a059b439b19/v5.4.1-source-manifest.json) are vendored byte-for-byte. The runtime checks their exact hashes before reading the parser source. Installed origins require
+The producer's [bootstrap](https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/e9fc507386259a6d04f45ae0e1e5991d0b0cec28/gnn_bootstrap.py) and [v6.0.0 source manifest](https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/e9fc507386259a6d04f45ae0e1e5991d0b0cec28/v6.0.0-source-manifest.json) are vendored byte-for-byte. The runtime checks their exact hashes before reading the parser source. Installed origins require
 an exact parsed GitHub authority and complete repository path, without query,
 fragment, credentials, or explicit port. Bare `org/repo` remains pin syntax
 only, not installed-origin evidence. Controlled rejection fixtures are not
@@ -20,7 +20,7 @@ What it validates, in order:
 
 1. The pin's schema, repository identity, tag shape, 40-hex revision, and
    recorded date.
-2. Independently frozen reviewed bootstrap and complete v5.4.1 manifest bytes, checked before any `gnn` import. Default installed mode additionally requires matching PEP610 Git origin and full package content, not just a version string.
+2. Independently frozen reviewed bootstrap and complete v6.0.0 manifest bytes, checked before any `gnn` import. Default installed mode additionally requires matching PEP610 Git origin and full package content, not just a version string.
 3. Version, parser, syntax, and type-check imports/calls run within the canonical source-qualification guard, including final origin/content rechecks. A verified receipt can escape only after that guard exits successfully.
 4. Sorted tracked `*.gnn.md` paths from Git inventory. Untracked/ignored sketches are excluded; inventory errors refuse. Only an empty tracked selection uses the pinned `input/gnn_files/basics/static_perception.md` exemplar and reports `"source": "pinned-exemplar"`.
 
