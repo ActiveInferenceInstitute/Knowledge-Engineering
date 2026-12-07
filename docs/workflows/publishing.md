@@ -28,7 +28,7 @@ schema, not mirrored in prose here. The existing GNN pin is also digest-bound.
 ```text
 record-identity.schema.json  84f6c4df6efc3f15f0d8a9a05c8aabd0cbdc08b0f4feac5fcc8ae860a81e306b
 identity.py  847328ff163fa90c869495164869caf4e83313748e8a444dbab8d4e459b11074
-gnn-pin.json  0e06f80ae41ce0b31dfb75a62e200ea7cbebe2fc25680e38c04a465661566e88
+gnn-pin.json  b9089b65987cd51fbe56c37a3bc38abf046e582f642c43e3b6d98f1dca937cc9
 ```
 
 The `links` arm invokes the recorded module's `--verify-copy` for every artifact above; `archive`, `fast`, and `full` include it. This offline standard-library check establishes agreement with the local digest block. It neither fetches/authenticates the producer nor establishes upstream freshness or historical-corpus identity coverage.
