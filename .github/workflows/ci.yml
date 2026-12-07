@@ -15,7 +15,14 @@ concurrency:
 
 # Both jobs run the repository gate entry point, `.github/scripts/gate.py`, so
 # the arm bodies live in that script and not in this workflow. Each job keeps
-# its existing name because these job names are the status checks on `main`.
+# its existing name because recorded failure evidence cites these job names;
+# `main` has no required status checks.
+#
+# Hosted GitHub Actions is currently unavailable for the organization (billing
+# lock), so this workflow does not run. The evidence for a change is the local
+# gate on the exact commit: `python .github/scripts/gate.py full` (or `fast`
+# plus `gnn --install`). The workflow is kept so it runs unchanged once hosted
+# Actions returns.
 #
 # The conformance job reads `.github/gnn-pin.json` (schema
 # `gnn-importer-pin/v1`); `docs/RUN_GUIDE.md` documents the arms, job commands

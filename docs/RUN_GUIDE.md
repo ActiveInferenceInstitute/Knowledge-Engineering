@@ -54,6 +54,12 @@ job contains a check body of its own.
 | `docs-and-scripts` | `docs and scripts` | `python .github/scripts/gate.py fast` |
 | `gnn-conformance` | `gnn conformance (pinned)` | `python .github/scripts/gate.py gnn --install` |
 
+Hosted GitHub Actions is currently unavailable for the ActiveInferenceInstitute
+organization (billing lock), so neither job runs. The evidence for a change is the
+same gate run locally on the exact commit: `python .github/scripts/gate.py full`
+(that is, `fast` plus the pinned `gnn` arm). The workflow is kept unchanged for
+when hosted Actions returns.
+
 Both jobs check out the repository and install CPython 3.12. The job keys and
 display names are unchanged from the previous workflow, because the failure
 evidence recorded in [`docs/README.md`](README.md#gate-failure-mode) and
