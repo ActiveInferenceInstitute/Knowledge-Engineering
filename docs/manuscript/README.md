@@ -37,3 +37,9 @@ the source checkout. Stage 4 records its verdict in
 `output/reports/validation_report.md`. The source and artifact bindings are
 recorded in `output/reports/rendered_provenance.json`. Use a disposable
 checkout to keep the generated files separate from source edits.
+
+## Cover artwork
+
+The [provenance ledger](../archive/provenance.md) identifies the two tables. Compare their distinct `COGSEC_ID` values. All 257 metadata keys occur in the mapping. Only key 66 occurs in the mapping alone. A key match establishes a link between records. It says nothing about whether the paper itself is locally available.
+
+The [editable vector](cover.svg) and [print image](cover.png) form the cover. The template reads the print image via `paper.cover` in `config.yaml`. To update it after editing the vector, run `rsvg-convert --width 2400 --output cover.png cover.svg` from this directory. Check the image and author line on the first physical page after rendering.

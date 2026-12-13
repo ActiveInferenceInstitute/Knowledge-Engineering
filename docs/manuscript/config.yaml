@@ -1,7 +1,11 @@
 {
   "paper": {
     "title": "Provenance and Reuse of a Historical Active Inference Literature Archive",
-    "subtitle": "A dataset and method note for Knowledge-Engineering"
+    "subtitle": "A dataset and method note for Knowledge-Engineering",
+    "cover": {
+      "image": "cover.png",
+      "alt": "A grid of 300 possible COGSEC_ID values shows 257 shared keys in black, ID 66 found only in the DOI mapping in red and 42 gaps in gray."
+    }
   },
   "authors": [
     {
