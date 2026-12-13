@@ -111,3 +111,7 @@ key artifacts, provenance, and portable tasks. InstituteOS reads this metadata.
 ## Methods manuscript
 
 [Provenance and Reuse of a Historical Active Inference Literature Archive](docs/manuscript/README.md) includes the paper source and reproducible PDF build.
+
+## Active Inference Skills
+
+See the [repository skill bundle](skills/README.md) for portable procedures, their source revisions, and installation instructions.
