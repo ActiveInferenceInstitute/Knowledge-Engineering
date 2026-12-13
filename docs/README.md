@@ -50,3 +50,11 @@ The workflow also runs the pinned GNN conformance baseline, job
 
 - [Research archive and data provenance](archive/README.md)
 - [Reusing and validating the archive](operations/README.md)
+
+## Which archive supports a literature claim?
+
+Find the date and source collection of one record in the
+[archive methods](manuscript/02_methods.md). Compare its identifiers with the
+[snapshot limitations](manuscript/03_results_and_limitations.md) before combining it
+with a later export. Distinguish a missing field from a change in coverage between
+sources.
