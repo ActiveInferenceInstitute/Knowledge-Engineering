@@ -1,5 +1,5 @@
 {
-  "host_baseline": "dc88012955a94120cb204f7b944449015c68800f",
+  "host_baseline": "925a506686186aade975d37bfe69180a9e1aec7e",
   "host_repository": "ActiveInferenceInstitute/Knowledge-Engineering",
   "schema": "aii-host-skill-bundle/v1",
   "selected_ids": [
@@ -28,7 +28,7 @@
     "url": "https://github.com/ActiveInferenceInstitute/Knowledge-Engineering/blob/755a593bbd74b08b9c48d0755a3da09c9d2a923c/Literature_Analysis/README.md"
   },
   "skills_source": {
-    "commit": "761c730cfb47d6cc0b775033f49716ba019447a8",
+    "commit": "472c77a40b751349e09583bae328e5879249ee55",
     "repository": "ActiveInferenceInstitute/aii-active-inference-skills"
   }
 }
