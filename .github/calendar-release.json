@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "repository": "ActiveInferenceInstitute/Knowledge-Engineering",
+  "tag": "v2026.12.16",
+  "mode": "snapshot",
+  "anchors": [
+    "README.md",
+    "CITATION.cff",
+    "CONTRIBUTING.md",
+    ".github/scripts/gate.py",
+    ".github/scripts/archive_checks.py"
+  ],
+  "rationale": "The source snapshot identifies the curated archive and publishing checks independently of its dated collections."
+}
