@@ -71,8 +71,8 @@ class PdfScraperCase(unittest.TestCase):
         self.export = importlib.import_module("streamingExport")
         self.manager = importlib.import_module("manager")
 
-    def read_rows(self, kind: str) -> list[list[str]]:
-        with (self.root / f"batch-{kind}.csv").open(
+    def read_rows(self, kind: str, directory: Path | None = None) -> list[list[str]]:
+        with ((self.root if directory is None else directory) / f"batch-{kind}.csv").open(
             encoding="utf-8", newline=""
         ) as stream:
             return list(csv.reader(stream))
