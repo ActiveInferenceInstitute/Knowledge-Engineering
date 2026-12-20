@@ -60,6 +60,52 @@ class BatchTests(PdfScraperCase):
         )
         self.assertEqual(self.read_rows("Log"), [])
 
+    def test_duplicate_id_and_relative_pdf_paths_across_working_directories(self) -> None:
+        self.load_scraper(
+            ["active inference"],
+            [
+                ("1", "", None),
+                ("2", "", "active inference"),
+                ("00001", "active inference", "active inference"),
+            ],
+        )
+        alternate = self.root / "alternate"
+        alternate_corpus = alternate / "resc" / "pdfList"
+        alternate_corpus.mkdir(parents=True)
+        (alternate_corpus / "00001.txt").write_text(
+            "active inference active inference", encoding="utf-8"
+        )
+
+        totals, _, _ = self.run_batch()
+        self.assert_totals(totals, (2, 2, 0, 0, 0))
+        self.assertEqual(
+            self.read_rows("Results")[1:],
+            [["00001", "1", "1", ""], ["00002", "1", "0", ""]],
+        )
+        self.assertEqual(self.read_rows("Log"), [])
+
+        with contextlib.chdir(alternate):
+            totals, _, _ = self.run_batch()
+        self.assert_totals(totals, (2, 1, 1, 0, 1))
+        self.assertEqual(
+            self.read_rows("Results", alternate)[1:], [["00001", "2", "1", ""]]
+        )
+        records = self.read_rows("Log", alternate)
+        self.assertEqual([row[:2] for row in records], [["00002", "failed"]])
+        self.assertIn("resc/pdfList/00002.txt", records[0][2])
+
+    def test_cli_missing_parameter_directory_fails_before_export_prompt(self) -> None:
+        alternate = self.root / "alternate"
+        alternate.mkdir()
+        with (
+            contextlib.chdir(alternate),
+            mock.patch("builtins.input") as prompt,
+            self.assertRaises(FileNotFoundError) as raised,
+        ):
+            runpy.run_path(str(SCRAPER / "manager.py"), run_name="__main__")
+        self.assertEqual(raised.exception.filename, "resc/params/keywords.csv")
+        prompt.assert_not_called()
+
     def test_processing_failure_is_one_quoted_record_and_later_documents_run(self) -> None:
         self.load_three_documents()
         message = 'bad input, "quoted"\nnext line\rcafé Ω'
