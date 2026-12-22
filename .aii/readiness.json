@@ -1,11 +1,11 @@
 {
   "schema": "aii-readiness/v1",
   "repo": "ActiveInferenceInstitute/Knowledge-Engineering",
-  "tier": "python-library",
+  "tier": "content-data",
   "standard_version": "1.0.0",
   "baseline": {
-    "commit": "cc3c707600bf7ec4306a095525818454d3ddd680",
-    "measured_at": "2026-11-10"
+    "commit": "5c6f82c8aff1ad61f68b454850ecfe3309ec7cfc",
+    "measured_at": "2026-12-22"
   },
   "waivers": []
 }
