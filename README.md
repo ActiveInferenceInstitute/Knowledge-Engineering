@@ -1,6 +1,6 @@
 # Knowledge-Engineering
 
-[![DOI](https://zenodo.org/badge/457362490.svg)](https://zenodo.org/badge/latestdoi/457362490)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.7449027.svg)](https://doi.org/10.5281/zenodo.7449027)
 
 A public research-data and exploratory tooling archive from the Active Inference Institute. The repository brings together literature searches, PDF keyword extraction scripts, a PubMed query notebook, ResearchRabbit exports, and an ontology snapshot related to active inference and the free energy principle.
 
