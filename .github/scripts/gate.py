@@ -32,6 +32,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import os
 import platform
 import subprocess
 import sys
@@ -165,12 +166,18 @@ def _measure(arm: str, *, source_root: Path | None = None) -> float:
     command = [sys.executable, str(Path(__file__).resolve()), arm]
     if source_root is not None:
         command.extend(("--gnn-source-root", str(source_root.resolve())))
+    # No bytecode cache between arms: otherwise the first arm to import a module
+    # writes __pycache__ and later arms reuse it, so the composite `fast` arm can
+    # measure faster than the `tests` arm it contains. Every arm now compiles the
+    # same way, and the measurement writes nothing into the checkout.
+    environment = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
     started = time.perf_counter()
     result = subprocess.run(
         command,
         cwd=ROOT,
         capture_output=True,
         text=True,
+        env=environment,
     )
     elapsed = time.perf_counter() - started
     if result.returncode != 0:

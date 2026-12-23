@@ -197,6 +197,20 @@ class CommandContractTests(unittest.TestCase):
         for arm in gate.ARM_ORDER:
             self.assertTrue(gate.command_for(arm).startswith("python .github/scripts/"))
 
+    def test_timings_measurement_writes_no_bytecode(self) -> None:
+        """Every arm must compile fresh, or a later composite arm looks faster."""
+        from unittest import mock
+
+        seen = {}
+
+        def fake_run(command, **kwargs):
+            seen.update(kwargs)
+            return mock.Mock(returncode=0)
+
+        with mock.patch.object(gate.subprocess, "run", fake_run):
+            gate._measure("links")
+        self.assertEqual(seen["env"]["PYTHONDONTWRITEBYTECODE"], "1")
+
     def test_timings_page_lists_every_measured_arm(self) -> None:
         page = ROOT / gate.TIMINGS_DOC
         self.assertTrue(page.is_file(), f"{gate.TIMINGS_DOC} is missing")

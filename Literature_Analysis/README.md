@@ -35,7 +35,7 @@ cd Literature_Analysis/PDF_Scrape
 python manager.py
 
 # PubMed query notebook (needs pandas, biopython, jupyter; network to NCBI)
-jupyter notebook Literature_Analysis/Pubmed_to_Coda/Pubmed_Query.ipynb
+jupyter notebook ../Pubmed_to_Coda/Pubmed_Query.ipynb
 ```
 
 The notebook command opens historical source for inspection, not execution of every cell. Its export can overwrite the committed CSV; dependencies and an NCBI email do not settle extraction/cohort limitations. Follow the [area warnings](Pubmed_to_Coda/README.md), [quickstart](../docs/operations/quickstart.md), and [provenance guide](../docs/archive/provenance.md).

@@ -12,7 +12,7 @@ Publish-or-Perish Google Scholar export for papers on active inference (ActInf),
 | `Publish or Perish dataset_ ... .ods` | OpenDocument spreadsheet | same export |
 | `Publish or Perish dataset_ ... .xlsx` | Excel workbook | same export |
 
-TSV columns: `Cites`, `Authors`, `Title`, `Year`, `Source`, `Publisher`, `ArticleURL`, `CitesURL`, `GSRank`, `QueryDate`, `Type`, `DOI`. The files preserve their original long names.
+TSV columns (all 26, in file order): `Cites`, `Authors`, `Title`, `Year`, `Source`, `Publisher`, `ArticleURL`, `CitesURL`, `GSRank`, `QueryDate`, `Type`, `DOI`, `ISSN`, `CitationURL`, `Volume`, `Issue`, `StartPage`, `EndPage`, `ECC`, `CitesPerYear`, `CitesPerAuthor`, `AuthorCount`, `Age`, `Abstract`, `FullTextURL`, `RelatedURL`. The files preserve their original long names.
 
 Caveats: Google Scholar citation counts change over time; treat this as a historical snapshot, not a live index. The `QueryDate` column is populated where supplied by the export tool.
 

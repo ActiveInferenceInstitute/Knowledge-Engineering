@@ -44,15 +44,16 @@ Sections:
 
 ---
 
+- [x] **GNN pin re-recorded at `v6.0.0`** — `.github/gnn-pin.json` records tag `v6.0.0`, revision `574a43ed25670d52e1e6c0a8418ab25cb2f47041`, recorded `2026-12-06`; the pin tables in `.github/GNN.md`, `.github/WORKFLOWS.md` and `docs/RUN_GUIDE.md` and the `gnn-pin.json` digest in the [Publishing digest block](docs/workflows/publishing.md) follow it. This item previously described the intermediate `v5.1.0` move (2026-11-16) as current; the pin has moved five more times since.
+
 ## Open / deferred
 
 No scoped finding from the 2026-08-02 review is still open. Everything below is either newly found or deliberately deferred; each line names what blocks it and who clears it.
 
-1. **GNN pin moved to `v6.0.0` (2026-12-06)** — `.github/gnn-pin.json` now records tag `v6.0.0`, revision `574a43ed25670d52e1e6c0a8418ab25cb2f47041`, recorded `2026-12-06`; the pin tables in `.github/GNN.md`, `.github/WORKFLOWS.md` and `docs/RUN_GUIDE.md` and the `gnn-pin.json` digest in the [Publishing digest block](docs/workflows/publishing.md) moved with it. `python .github/scripts/gate.py fast` and the `gnn` arm against an installed 6.0.0 parser (CPython 3.12) passed locally before the change was proposed. Nothing open.
-2. **Hosted CI has no recorded verdict after the billing lock** — run `43244620261` on 2026-11-12 recorded both named jobs as not started due to billing, with similar PR #11/#12 annotations. This is dated evidence, not a fresh account/Actions check. Local receipts do not establish hosted success or authorize bypassing required review/status policy. Owner: organisation billing owner.
-3. **Rendered docs site** with a static-site generator and CI (MkDocs/Jekyll) — deferred by the decision recorded under Major; unblock when the archive gains a build step or an installable package. Owner: repository maintainer.
-4. **Scraper revival policy** — CWD-relative input resolution and `formatFileId` edge cases remain maintainer decisions. The absent private PDF corpus blocks representative corpus acceptance, not controlled counting/batch/CSV regressions. Bounded repairs do not settle revival policy. Preserve `docResults1` removal at PR #6 / `9b7658e`.
-5. **Packaging for the PDF_Scrape tool** — a `requirements.txt`/`pyproject.toml` if it is revived for active use; `git ls-files` tracks no packaging file today, which is also why the gate has no `lint` or `type` arm. Blocked on the same revival decision. Owner: whoever revives PDF_Scrape.
+1. **Hosted CI has no recorded verdict after the billing lock** — run `43244620261` on 2026-11-12 recorded both named jobs as not started due to billing, with similar PR #11/#12 annotations. This is dated evidence, not a fresh account/Actions check. Local receipts do not establish hosted success or authorize bypassing required review/status policy. Owner: organisation billing owner.
+2. **Rendered docs site** with a static-site generator and CI (MkDocs/Jekyll) — deferred by the decision recorded under Major; unblock when the archive gains a build step or an installable package. Owner: repository maintainer.
+3. **Scraper revival policy** — CWD-relative input resolution and `formatFileId` edge cases remain maintainer decisions. The absent private PDF corpus blocks representative corpus acceptance, not controlled counting/batch/CSV regressions. Bounded repairs do not settle revival policy. Preserve `docResults1` removal at PR #6 / `9b7658e`.
+4. **Packaging for the PDF_Scrape tool** — a `requirements.txt`/`pyproject.toml` if it is revived for active use; `git ls-files` tracks no packaging file today, which is also why the gate has no `lint` or `type` arm. Blocked on the same revival decision. Owner: whoever revives PDF_Scrape.
 
 ## 2026-11-13 bounded qualification
 
