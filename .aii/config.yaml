@@ -124,4 +124,6 @@ docs:
 - docs/INTEGRATION.md
 - docs/README.md
 - docs/AGENTS.md
+- ../docs/documentation-index.md
+- ../docs/workflows/publishing.md
 schema: aii-sidecar/v1
