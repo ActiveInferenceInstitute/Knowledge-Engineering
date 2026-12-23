@@ -16,11 +16,22 @@ except ImportError:  # pragma: no cover - depends on the user's installed packag
         from PyPDF2 import PdfFileReader as PdfReader
 
 
+def _pages(reader):
+    """Return the reader's page sequence for pypdf or PyPDF2 < 3.0.
+
+    The legacy fallback aliases ``PdfFileReader`` to ``PdfReader``, but that
+    class has no ``pages`` attribute; it exposes ``getNumPages()``/``getPage()``.
+    """
+    if hasattr(reader, "pages"):
+        return reader.pages
+    return (reader.getPage(index) for index in range(reader.getNumPages()))
+
+
 def extractPDFtext(filePath):
     """Return all extractable page text from ``filePath``."""
     reader = PdfReader(filePath)
     text = ""
-    for page in reader.pages:
+    for page in _pages(reader):
         if hasattr(page, "extract_text"):
             text += page.extract_text() or ""
         else:  # PyPDF2 < 3.0 legacy page API
