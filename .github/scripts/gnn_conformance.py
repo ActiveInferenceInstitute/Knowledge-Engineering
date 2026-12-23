@@ -38,7 +38,7 @@ PIN_SCHEMA = "gnn-importer-pin/v1"
 EXPECTED_REPOSITORY = "ActiveInferenceInstitute/Generalized_Notation_Notation"
 EXEMPLAR_PATH = "input/gnn_files/basics/static_perception.md"
 EXEMPLAR_SHA256 = "1ddd0fbde8155e2083d586a368503278373f26f6aae11dd4a2b4adfdf5ea7b8c"
-RUNTIME_DEPENDENCIES = ("defusedxml", "psutil", "pyyaml")
+RUNTIME_REQUIREMENTS = Path(__file__).resolve().parents[1] / "requirements-gnn-runtime.txt"
 TAG = re.compile(r"^v(\d+\.\d+\.\d+)$")
 REVISION = re.compile(r"^[0-9a-f]{40}$")
 RECORDED = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -83,7 +83,9 @@ def install_spec(pin: dict) -> str:
 def install(pin: dict) -> None:
     """Install the parser's runtime dependencies and the pinned distribution."""
     pip = [sys.executable, "-m", "pip", "install", "--disable-pip-version-check"]
-    subprocess.check_call([*pip, *RUNTIME_DEPENDENCIES])
+    # Pinned in a requirements file so the arm is reproducible and Dependabot
+    # can propose updates to the pins.
+    subprocess.check_call([*pip, "-r", str(RUNTIME_REQUIREMENTS)])
     subprocess.check_call([*pip, "--no-deps", install_spec(pin)])
 
 
