@@ -16,12 +16,12 @@ from pathlib import Path
 
 ARTIFACTS = Path(__file__).resolve().parents[1] / "gnn"
 BOOTSTRAP_PATH = ARTIFACTS / "gnn_bootstrap.py"
-MANIFEST_PATH = ARTIFACTS / "v6.0.0-source-manifest.json"
+MANIFEST_PATH = ARTIFACTS / "v6.0.0-fe5f9cc0-source-manifest.json"
 BOOTSTRAP_SHA256 = "e04e9114c860a622f26ee8d323ac44b77c6484f5a29bdc7654fb298a9b58c3b2"
-MANIFEST_SHA256 = "2913aceadb5d3396b718cef1f4185bd9e0eff4fd85c141167a4ec3cfbc1e5d03"
+MANIFEST_SHA256 = "1b11d90e06f1580e8a99b276fd5861ddb5b3c73d80bdd4352d2f3543ec5335b7"
 REPOSITORY = "ActiveInferenceInstitute/Generalized_Notation_Notation"
 TAG = "v6.0.0"
-REVISION = "574a43ed25670d52e1e6c0a8418ab25cb2f47041"
+REVISION = "fe5f9cc0d717e71e3855e0029843da4cc98ef3d4"
 PIN_PATH = Path(".github") / "gnn-pin.json"
 _BOOTSTRAP_NAME = "_knowledge_engineering_checked_gnn_bootstrap"
 _MISSING = object()

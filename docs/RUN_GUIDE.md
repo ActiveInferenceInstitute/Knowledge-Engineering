@@ -86,7 +86,7 @@ arm gains a locked dependency set.
 | Schema | `gnn-importer-pin/v1` |
 | Repository | `ActiveInferenceInstitute/Generalized_Notation_Notation` |
 | Tag | `v6.0.0` |
-| Revision | `574a43ed25670d52e1e6c0a8418ab25cb2f47041` |
+| Revision | `fe5f9cc0d717e71e3855e0029843da4cc98ef3d4` |
 | Recorded | `2026-12-06` |
 
 The conformance arm checks independently frozen reviewed bootstrap and complete manifest bytes before importing the unchanged pinned parser. Default installed mode requires matching PEP610 Git origin and complete package content. Explicit source mode uses the same authority with a deliberately selected `src/gnn` root, without claiming installed/VCS provenance. No failed-installed-to-source fallback exists.

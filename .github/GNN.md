@@ -8,9 +8,9 @@ See [`docs/RUN_GUIDE.md`](../docs/RUN_GUIDE.md) for every arm.
 
 The conformance arm reads `.github/gnn-pin.json` (`gnn-importer-pin/v1`), which
 pins `ActiveInferenceInstitute/Generalized_Notation_Notation` at tag `v6.0.0`,
-revision `574a43ed25670d52e1e6c0a8418ab25cb2f47041` (recorded `2026-12-06`).
+revision `fe5f9cc0d717e71e3855e0029843da4cc98ef3d4` (recorded `2026-12-06`).
 
-The producer's [bootstrap](https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/e9fc507386259a6d04f45ae0e1e5991d0b0cec28/gnn_bootstrap.py) and [v6.0.0 source manifest](https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/e9fc507386259a6d04f45ae0e1e5991d0b0cec28/v6.0.0-source-manifest.json) are vendored byte-for-byte. The runtime checks their exact hashes before reading the parser source. Installed origins require
+The producer's [bootstrap](https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/e9fc507386259a6d04f45ae0e1e5991d0b0cec28/gnn_bootstrap.py) and [v6.0.0 source manifest](https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/56024aa2ba7a07864eb9c985df2d23dc1914392d/interop/v6.0.0-fe5f9cc0-source-manifest.json) are vendored byte-for-byte. The runtime checks their exact hashes before reading the parser source. Installed origins require
 an exact parsed GitHub authority and complete repository path, without query,
 fragment, credentials, or explicit port. Bare `org/repo` remains pin syntax
 only, not installed-origin evidence. Controlled rejection fixtures are not
